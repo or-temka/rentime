@@ -1,4 +1,4 @@
-import { Button, H2 } from '@/shared/components'
+import { Button, CalculatorSVG, H2 } from '@/shared/components'
 import styles from './index.module.scss'
 import { ROUTES } from '@/config/routes'
 import { PriceProps } from './types'
@@ -188,8 +188,10 @@ export const Price = ({ product }: PriceProps) => {
           onClick={() => setCalcCostModalIsOpen(true)}
           theme="dark"
           variant="outlined"
+          className={styles.calcButton}
         >
-          Рассчитать стоимость аренды
+          <CalculatorSVG className={styles.calcIcon} />
+          Калькулятор стоимости
         </Button>
       </div>
 
