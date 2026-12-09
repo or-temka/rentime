@@ -3,6 +3,7 @@ import { PageHeader } from '@/widgets'
 import styles from './page.module.scss'
 import NotFound from '@/app/not-found'
 import {
+  Addons,
   Advertisement,
   InstanceOfGames,
   ProductInformation,
@@ -100,6 +101,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           product={product}
           hasMainInstruction={hasMainInstruction(product.id)}
         />
+        <Addons addons={product.addons} />
         <InstanceOfGames product={product} />
         {product.textWithResourceBtn && (
           <TextWithResourceBtn {...product.textWithResourceBtn} />

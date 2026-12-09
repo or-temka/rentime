@@ -72,6 +72,28 @@ export const KARCHER_PUZZI_8_1: Product = {
     'Перчатки, тряпочка для очистки',
     'Щетка',
   ],
+  addons: [
+    {
+      name: 'Комплект химии',
+      description:
+        'Набор средств для химчистки: основная химия, 2 ополаскивателя, 2 пеногасителя.',
+      image: `/images/products/${KARCHER_PUZZI_8_1_ID}/addons/cleaning-supplies-kit.webp`,
+      price: 280,
+      unit: 'комплект',
+    },
+    {
+      name: 'Маленький фен для мебели',
+      description: 'Подходит для сушки изделий после мойки.',
+      image: `/images/products/${KARCHER_PUZZI_8_1_ID}/addons/small-furniture-dryer.webp`,
+      price: 340,
+    },
+    {
+      name: 'Большой фен для мебели',
+      description: 'Подходит для более быстрой сушки изделий после мойки.',
+      image: `/images/products/${KARCHER_PUZZI_8_1_ID}/addons/big-furniture-dryer.webp`,
+      price: 570,
+    },
+  ],
   keywords: [
     'аренда моющего пылесоса Karcher Puzzi 8/1',
     'аренда моющего пылесоса Karcher Puzzi 8/1 Ярославль',
