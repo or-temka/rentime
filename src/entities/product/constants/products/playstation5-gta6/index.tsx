@@ -24,8 +24,8 @@ export const PLAYSTATION5_GTA6: Product = {
       prepositional: 'игровой консоли PlayStation 5 с игрой GTA 6',
     },
   },
-  feedbackCount: 0,
-  rating: 0,
+  feedbackCount: 3,
+  rating: 5,
   imagesURL: {
     thumbnail: `/images/products/${PLAYSTATION5_GTA6_ID}/thumbnail.webp`,
     full: `/images/products/${PLAYSTATION5_GTA6_ID}/full.webp`,
