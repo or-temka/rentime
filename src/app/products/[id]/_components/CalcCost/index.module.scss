@@ -47,7 +47,7 @@
   }
 
   &__hint {
-    font-size: 14px;
+    font-size: 12px;
     color: var(--grey);
   }
 }
@@ -96,4 +96,15 @@
   &__value {
     font-weight: 600;
   }
+}
+
+.pastPeriodNotice {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--warning-color);
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
 }

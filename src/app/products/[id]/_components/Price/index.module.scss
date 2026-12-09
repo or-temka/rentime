@@ -180,6 +180,19 @@
   }
 }
 
+.calcButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.calcIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .deliveryLink {
   color: var(--link-color);
   font-weight: 500;
