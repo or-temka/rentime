@@ -1,3 +1,5 @@
+import { isHoliday } from '@/shared/constants/holidays'
+
 export interface DaysCount {
   total: number
   weekdays: number
@@ -33,7 +35,7 @@ export default class DateTimeUtils {
     while (current <= end) {
       const dayOfWeek = current.getDay()
 
-      if (dayOfWeek === 0 || dayOfWeek === 6) {
+      if (dayOfWeek === 0 || dayOfWeek === 6 || isHoliday(current)) {
         weekends++
       } else {
         weekdays++
