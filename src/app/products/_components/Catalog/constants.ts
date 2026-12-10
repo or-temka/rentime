@@ -3,6 +3,7 @@ import { SegmentedSelectOption } from '@/shared/components'
 import { Sort } from './types'
 import { PLAYSTATION5 } from '@/entities/product/constants/products/playstation5'
 import { PLAYSTATION5_GTA6 } from '@/entities/product/constants/products/playstation5-gta6'
+import { STEAM_DECK_OLED } from '@/entities/product/constants/products/steam-deck-oled'
 import { LOGITECH_G29 } from '@/entities/product/constants/products/logitech-g29'
 import { DISK_FOR_PS5 } from '@/entities/product/constants/products/disk-for-ps5'
 import { DUALSENSE } from '@/entities/product/constants/products/dualsense'
@@ -45,6 +46,7 @@ export const productCategoriesOptions: SegmentedSelectOption[] = [
 export const products: ProductCardProps[] = [
   PLAYSTATION5,
   PLAYSTATION5_GTA6,
+  STEAM_DECK_OLED,
   KARCHER_PUZZI_8_1,
   KARCHER_SC4_DELUXE,
   CLEANBOT_TURBO,

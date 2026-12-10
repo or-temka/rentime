@@ -8,11 +8,13 @@ import { LOGITECH_G29 } from './logitech-g29'
 import { PICO4_ULTRA } from './pico4-ultra'
 import { PLAYSTATION5 } from './playstation5'
 import { PLAYSTATION5_GTA6 } from './playstation5-gta6'
+import { STEAM_DECK_OLED } from './steam-deck-oled'
 import { KARCHER_PUZZI_8_1 } from './karcher-puzzi-8-1'
 
 export const PRODUCTS: Record<Product['id'], Product> = {
   [PLAYSTATION5.id]: PLAYSTATION5,
   [PLAYSTATION5_GTA6.id]: PLAYSTATION5_GTA6,
+  [STEAM_DECK_OLED.id]: STEAM_DECK_OLED,
   [PICO4_ULTRA.id]: PICO4_ULTRA,
   [DISK_FOR_PS5.id]: DISK_FOR_PS5,
   [DUALSENSE.id]: DUALSENSE,
