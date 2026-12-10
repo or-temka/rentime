@@ -17,10 +17,6 @@ export const MediaCardSlider = ({
     if (width < 1200) return 2
     return 3
   })()
-  const slideWidth = (() => {
-    if (width < 800) return 208
-    return 309
-  })()
 
   const slides = items.map((item) => <MediaCardSlide key={1} item={item} />)
 
@@ -42,7 +38,7 @@ export const MediaCardSlider = ({
           classNames?.slider?.sliderWrapper,
         ].join(' '),
       }}
-      fixedSlideWidth={slideWidth}
+      fixedSlideWidth="var(--media-card-slide-width)"
     />
   )
 }
