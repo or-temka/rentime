@@ -9,6 +9,7 @@ export const STEAM_DECK_OLED_ID: Product['id'] = 'steam-deck-oled'
 
 export const STEAM_DECK_OLED: Product = {
   id: STEAM_DECK_OLED_ID,
+  isNew: true,
   name: {
     base: 'Портативная консоль Steam Deck OLED',
     short: 'Steam Deck OLED',

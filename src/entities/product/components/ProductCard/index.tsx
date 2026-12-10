@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Stars } from '@/shared/components'
 import Link from 'next/link'
 import { ROUTES } from '@/config/routes'
+import { ProductNewFlag } from '../ProductNewFlag'
 
 export const ProductCard = ({
   id,
@@ -12,11 +13,13 @@ export const ProductCard = ({
   rating,
   feedbackCount,
   classNames,
+  isNew,
 }: ProductCardProps) => {
   const productRoute = ROUTES.PRODUCTS.PRODUCT(id)
 
   return (
     <div className={[styles.container, classNames?.container].join(' ')}>
+      {isNew && <ProductNewFlag className={styles.newFlag} />}
       <Link href={productRoute} className={styles.imageContainer}>
         <Image
           src={imagesURL.thumbnail}

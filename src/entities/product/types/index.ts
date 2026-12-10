@@ -31,6 +31,11 @@ export type dayKey =
 
 export type Product = {
   id: string
+  /**
+   * Красный флажок «Новинка»: на карточке в правом верхнем углу,
+   * на странице товара — сразу после названия.
+   */
+  isNew?: boolean
   name: {
     base: string
     short: string
