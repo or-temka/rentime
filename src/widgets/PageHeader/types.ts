@@ -4,6 +4,7 @@ export type PageHeaderProps = {
   title?: {
     content: ReactNode
     metaText?: string
+    after?: ReactNode
   }
   info?: {
     text: string

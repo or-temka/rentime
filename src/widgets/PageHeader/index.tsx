@@ -9,6 +9,15 @@ export const PageHeader = ({
   shadowClassName,
   style,
 }: PageHeaderProps) => {
+  const titleNode = title?.metaText ? (
+    <>
+      <h1 className={styles.titleMetaText}>{title.metaText}</h1>
+      <span className={styles.title}>{title.content}</span>
+    </>
+  ) : (
+    <h1 className={styles.title}>{title?.content}</h1>
+  )
+
   return (
     <ContentHeader
       className={className}
@@ -16,13 +25,13 @@ export const PageHeader = ({
       shadowClassName={shadowClassName}
     >
       <div className={styles.content}>
-        {title?.metaText ? (
-          <>
-            <h1 className={styles.titleMetaText}>{title?.metaText}</h1>
-            <span className={styles.title}>{title?.content}</span>
-          </>
+        {title?.after ? (
+          <div className={styles.titleWithAddon}>
+            {titleNode}
+            {title.after}
+          </div>
         ) : (
-          <h1 className={styles.title}>{title?.content}</h1>
+          titleNode
         )}
 
         {info && (

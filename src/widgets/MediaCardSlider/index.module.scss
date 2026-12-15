@@ -1,8 +1,10 @@
 .sliderWrapper {
   padding-top: 45px;
+  --media-card-slide-width: 309px;
 
   @media (max-width: 800px) {
     padding-top: 28px;
+    --media-card-slide-width: 208px;
   }
 }
 

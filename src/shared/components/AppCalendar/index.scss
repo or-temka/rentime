@@ -98,3 +98,18 @@ $selected-border-color: 1px;
 .react-calendar__month-view__days__day--neighboringMonth {
   color: var(--light-grey);
 }
+
+/* Прошедшие дни: выглядят неактивными, но остаются доступными для выбора */
+.react-calendar__tile--past:not(.react-calendar__tile--range):not(
+    .react-calendar__tile--hover
+  ) {
+  background-color: #f1f5f9 !important;
+  color: #cbd5e1 !important;
+}
+
+.react-calendar__tile--past.react-calendar__tile--range,
+.react-calendar__tile--past.react-calendar__tile--hover,
+.react-calendar__tile--past.react-calendar__tile--rangeStart,
+.react-calendar__tile--past.react-calendar__tile--rangeEnd {
+  color: #000 !important;
+}

@@ -16,6 +16,18 @@
   }
 }
 
+.titleWithAddon {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 12px;
+
+  .title {
+    min-width: 0;
+  }
+}
+
 .titleMetaText {
   position: absolute;
   width: 1px;

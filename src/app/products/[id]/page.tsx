@@ -3,12 +3,13 @@ import { PageHeader } from '@/widgets'
 import styles from './page.module.scss'
 import NotFound from '@/app/not-found'
 import {
+  Addons,
   Advertisement,
   InstanceOfGames,
   ProductInformation,
 } from './_components'
 import { Metadata } from 'next'
-import { PRODUCTS } from '@/entities/product'
+import { PRODUCTS, ProductNewFlag } from '@/entities/product'
 import { hasMainInstruction } from '@/entities/product/instructions'
 import { TextWithResourceBtn } from './_components/TextWithResourceBtn'
 
@@ -80,7 +81,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <main>
       <PageHeader
-        title={{ content: product.name.short, metaText: product.name.base }}
+        title={{
+          content: product.name.short,
+          metaText: product.name.base,
+          after: product.isNew ? <ProductNewFlag /> : undefined,
+        }}
         info={{
           text: product.description || '',
           buttons: (
@@ -100,6 +105,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           product={product}
           hasMainInstruction={hasMainInstruction(product.id)}
         />
+        <Addons addons={product.addons} />
         <InstanceOfGames product={product} />
         {product.textWithResourceBtn && (
           <TextWithResourceBtn {...product.textWithResourceBtn} />

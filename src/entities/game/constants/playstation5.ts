@@ -78,4 +78,28 @@ export const PLAYSTATION_5_GAMES: GameRecord = {
     name: 'Mortal Kombat 1',
     imageName: 'mortal-kombat-1.webp',
   },
+
+  'gta-6': {
+    id: 'gta-6',
+    name: 'Grand Theft Auto 6 (GTA 6)',
+    imageName: 'gta-6.webp',
+  },
+
+  'ufc-6': {
+    id: 'ufc-6',
+    name: 'UFC 6',
+    imageName: 'ufc-6.webp',
+  },
+
+  'nhl-26': {
+    id: 'nhl-26',
+    name: 'NHL 26',
+    imageName: 'nhl-26.webp',
+  },
+
+  'fc-27': {
+    id: 'fc-27',
+    name: 'FC27',
+    imageName: 'fc-27.webp',
+  },
 }

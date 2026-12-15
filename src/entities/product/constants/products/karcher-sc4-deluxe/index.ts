@@ -16,7 +16,7 @@ export const KARCHER_SC4_DELUXE: Product = {
       prepositional: 'пароочистителе Karcher SC4 Deluxe',
     },
   },
-  feedbackCount: 6,
+  feedbackCount: 7,
   rating: 5,
   imagesURL: {
     thumbnail: `/images/products/${KARCHER_SC4_DELUXE_ID}/thumbnail.webp`,

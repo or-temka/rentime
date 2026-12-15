@@ -3,6 +3,18 @@ import { ReactNode } from 'react'
 
 export type ProductPriceForDays = number
 
+export type ProductAddon = {
+  name: string
+  description?: string
+  image?: string
+  price: number
+  /**
+   * Единица измерения стоимости.
+   * Если не указана, на карточке показывается «сутки».
+   */
+  unit?: string
+}
+
 export type dayKey =
   | '1'
   | '2'
@@ -19,6 +31,11 @@ export type dayKey =
 
 export type Product = {
   id: string
+  /**
+   * Красный флажок «Новинка»: на карточке в правом верхнем углу,
+   * на странице товара — сразу после названия.
+   */
+  isNew?: boolean
   name: {
     base: string
     short: string
@@ -66,6 +83,7 @@ export type Product = {
     vk?: string
   }
   equipment?: string[]
+  addons?: ProductAddon[]
   keywords?: string[]
   markup?: {
     listOfGames?: {

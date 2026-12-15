@@ -2,7 +2,7 @@
 
 import { Modal } from '@/shared/components'
 import { CalcCostProps } from './types'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AppCalendar, Value } from '@/shared/components/AppCalendar'
 import styles from './index.module.scss'
 import DateTimeUtils, { DaysCount } from '@/shared/utils/DateTimeUtils'
@@ -21,6 +21,19 @@ export const CalcCost = ({ isOpen, onClose, product }: CalcCostProps) => {
   })
 
   const minDaysCount = getMinRentalDay(product)
+
+  const tileClassName = useCallback(
+    ({ date, view }: { date: Date; view: string }) => {
+      if (view !== 'month' || date >= today) return null
+      return 'react-calendar__tile--past'
+    },
+    [today],
+  )
+
+  const periodIncludesPastDates = useMemo(() => {
+    if (!Array.isArray(value) || !value[0] || !value[1]) return false
+    return value[0] < today
+  }, [today, value])
 
   const formattedStartDate =
     Array.isArray(value) && value[0] ? DateTimeUtils.formatDate(value[0]) : null
@@ -82,7 +95,7 @@ export const CalcCost = ({ isOpen, onClose, product }: CalcCostProps) => {
               minDetail="month"
               showDaysCount
               prohibitSelectSameDate
-              minDate={today}
+              tileClassName={tileClassName}
               minRangeDaysCount={minDaysCount}
               setDaysCount={setDaysCount}
             />
@@ -115,7 +128,8 @@ export const CalcCost = ({ isOpen, onClose, product }: CalcCostProps) => {
               </div>
               <p className={styles.summary__hint}>
                 Указанная цена является предварительной и в редких случаях может
-                отличаться от конечной.
+                отличаться от конечной. Указана без учета дополнительных
+                опций по желанию (при их наличии).
               </p>
             </div>
           ) : (
@@ -131,6 +145,11 @@ export const CalcCost = ({ isOpen, onClose, product }: CalcCostProps) => {
             Минимальное кол-во дней аренды для данного товара:{' '}
             <span className={styles.minDaysWarning__value}>{minDaysCount}</span>
           </span>
+        )}
+        {periodIncludesPastDates && (
+          <p className={styles.pastPeriodNotice}>
+            Часть выбранного периода уже прошла
+          </p>
         )}
       </div>
     </Modal>

@@ -16,7 +16,7 @@ export const CRUTCHES: Product = {
       prepositional: 'костылей подмышечных локтевых',
     },
   },
-  feedbackCount: 3,
+  feedbackCount: 8,
   rating: 5,
   imagesURL: {
     thumbnail: `/images/products/${CRUTCHES_ID}/thumbnail.webp`,
@@ -83,6 +83,6 @@ export const CRUTCHES: Product = {
     'прокат костылей подмышечных Ярославль',
     'аренда костылей локтевых Ярославль',
     'купить костыли',
-    'купить костыли Ярославль'
+    'купить костыли Ярославль',
   ],
 }
