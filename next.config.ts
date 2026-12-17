@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   sassOptions: {
     includePaths: [path.join(process.cwd(), 'src/app')],
   },
+  images: {
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+  },
 }
 
 export default nextConfig
