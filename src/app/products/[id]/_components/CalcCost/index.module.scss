@@ -61,6 +61,11 @@
   background: var(--accent-color);
   color: var(--dark);
 
+  &_copyable {
+    cursor: pointer;
+    user-select: none;
+  }
+
   &__text {
     font-size: 18px;
     font-weight: 500;
