@@ -40,6 +40,37 @@ export const CalcCost = ({ isOpen, onClose, product }: CalcCostProps) => {
   const formattedEndDate =
     Array.isArray(value) && value[1] ? DateTimeUtils.formatDate(value[1]) : null
 
+  const canCopyQuote = Boolean(
+    formattedStartDate && formattedEndDate && cost != null,
+  )
+
+  const copyQuote = useCallback(async () => {
+    if (
+      !canCopyQuote ||
+      !formattedStartDate ||
+      !formattedEndDate ||
+      cost == null
+    ) {
+      return
+    }
+
+    const text = `Стоимость аренды с ${formattedStartDate} по ${formattedEndDate} включительно составит ${cost} руб.`
+
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      const textarea = document.createElement('textarea')
+      textarea.value = text
+      textarea.setAttribute('readonly', '')
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textarea)
+    }
+  }, [canCopyQuote, cost, formattedEndDate, formattedStartDate])
+
   /** Приводит кол-во дней к нужному, чтобы было не 2 вообщем, а 1 так как с одного дня на другой это 1 день аренды */
   const normalizeDaysCount = (daysCount: DaysCount): DaysCount => {
     let weekdays = daysCount.weekdays
@@ -103,7 +134,10 @@ export const CalcCost = ({ isOpen, onClose, product }: CalcCostProps) => {
           {value ? (
             <div className={styles.summary}>
               <div className={styles.summary__content}>
-                <div className={styles.price}>
+                <div
+                  className={`${styles.price} ${canCopyQuote ? styles.price_copyable : ''}`}
+                  onClick={canCopyQuote ? copyQuote : undefined}
+                >
                   <span className={styles.price__text}>
                     Стоимость:{' '}
                     <span className={styles.price__price}>
